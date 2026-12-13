@@ -1,4 +1,11 @@
-const API_BASE_URL = 'http://127.0.0.1:8000/api';
+const API_URLS = {
+    local: 'http://127.0.0.1:8000/api',
+    production: 'https://srq.onrender.com/api'
+};
+
+const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+const API_BASE_URL = isLocal ? API_URLS.local : API_URLS.production;
 
 async function login() {
     const form = document.getElementById('formLogin');

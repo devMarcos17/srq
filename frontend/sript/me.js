@@ -1,3 +1,12 @@
+const API_URLS = {
+    local: 'http://127.0.0.1:8000/api',
+    production: 'https://srq.onrender.com/api'
+};
+
+const isLocal = ['localhost', '127.0.0.1', ''].includes(window.location.hostname);
+
+const API_BASE_URL = isLocal ? API_URLS.local : API_URLS.production;
+
 function renderUserInfo(data) {
     const container = document.getElementById('userInfo');
     if (!container) {
@@ -31,7 +40,7 @@ async function me() {
     const container = document.getElementById('userInfo');
 
     try {
-        const response = await fetch('http://127.0.0.1:8000/api/auth/me', {
+        const response = await fetch(`${API_BASE_URL}/auth/me`, {
             method: 'POST',
             headers: {
                 'Authorization': token,
