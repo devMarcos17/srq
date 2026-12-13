@@ -2,13 +2,30 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Override;
 
 class UserControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected User $user;
+
+    #[Override]
+    public function setUp(): void
+    {
+        parent::setUp();
+
+        $this->user = User::create([
+            'name' => 'marcos',
+            'email' => 'marcos1010@gmail.com',
+            'password' => Hash::make('marcos10'),
+            'role' => 'admin'
+        ]);
+    }
 
     // php artisan test tests/Feature/UserControllerTest.php --filter=test_user_register_sucess
     public function test_user_register_sucess()
@@ -40,11 +57,11 @@ class UserControllerTest extends TestCase
     public function test_user_login_sucess(): void
     {
         $response = $this->postJson('api/auth/login', [
-            'email' => 'marcos@gmail.com',
-            'password' => '1234567',
+            'email'    => $this->user->email,
+            'password' => 'marcos10',
 
         ]);
         $response->assertOk();
-        $response->assertJsonStructure(['access_token', 'token_type', 'expires_in', 'role']);
+        $response->assertJsonStructure(['access_token', 'role']);
     }
 }

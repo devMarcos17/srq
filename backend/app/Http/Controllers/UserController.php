@@ -40,12 +40,12 @@ class UserController extends Controller
         }
         return response()->json(['message' => 'error to create'], 422);
     }
-     public function login(): JsonResponse
+    public function login(): JsonResponse
     {
         $credentials = request(['email', 'password']);
 
         /** @var string|false $token */
-        $token = Auth::guard()->attempt($credentials);
+        $token = Auth::guard('api')->attempt($credentials);
 
         if (!$token) {
             return response()->json([
@@ -53,11 +53,13 @@ class UserController extends Controller
             ], 401);
         }
 
+        $user = Auth::guard('api')->user();
+
         return response()->json([
             'access_token' => $token,
             'token_type'   => 'bearer',
             'expires_in'   => JWTAuth::factory()->getTTL() * 60,
-            'role'         => auth('api')->user()->role,
+            'role'         => $user ? $user->role : null,
         ]);
     }
 
@@ -91,7 +93,7 @@ class UserController extends Controller
         return response()->json([
             'access_token' => $token,
             'token_type' => 'bearer',
-            'expires_in' => $auth->factory()->getTTL() * 60
+            'expires_in' => $auth->factory()->getTTL() * 60,
         ]);
     }
 }

@@ -3,8 +3,11 @@
 namespace App\Services;
 
 use App\Models\Patient;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Illuminate\Pagination\LengthAwarePaginator;
 use InvalidArgumentException;
+use Illuminate\Http\Response;
 
 class PatientService
 {
@@ -146,4 +149,37 @@ class PatientService
             'altered' => (int) ($counts->altered_count ?? 0),
         ];
     }
+   public function dowloadPdfTotal(): Response
+{
+    $date = Carbon::now()->format('d-m-y');
+    $patients = Patient::all();
+
+    $pdf = Pdf::loadView('pdfDownloadTotal', compact('patients'));
+
+    return $pdf->download('pdf-listagem-pacientes-' . $date . '.pdf');
+}
+
+    public function downloadPdfAltered(): Response
+    {
+        $date = Carbon::now()->format('d-m-y');
+        
+        $patients = Patient::where('status', 'altered')->orderBy('name', 'desc')->get();
+
+        $pdf = Pdf::loadView('pdfDownloadAltered', compact('patients'));
+        
+        return $pdf->download('pdf-listagem-pacientes-alterados-' . $date . '.pdf');
+    }
+
+   public function downloadPdfNormal(): Response
+{
+    $date = Carbon::now()->format('d-m-y');
+
+    $patients = Patient::where('status', 'normal')->orderBy('name', 'desc')->get();
+
+    $pdf = Pdf::loadView('pdfDownloadNormal', compact('patients'));
+
+    return $pdf->download('pdf-listagem-pacientes-normais-' . $date . '.pdf');
+}
+
+    
 }

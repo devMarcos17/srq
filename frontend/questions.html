@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionário</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --text-label: #334155;
+            --border: #e2e8f0;
+            --border-input: #cbd5e1;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --focus-ring: rgba(37, 99, 235, 0.25);
+            --radius: 12px;
+            --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 28px 16px 56px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .page-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 20px 0;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        #formQuestions {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        #formQuestions > br {
+            display: none;
+        }
+
+        fieldset {
+            margin: 0;
+            padding: 22px 24px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        legend {
+            padding: 4px 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: var(--primary-soft);
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+        }
+
+        /* Primeiro fieldset: Dados Pessoais e Profissionais em grid */
+        fieldset:first-of-type {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 16px;
+        }
+
+        fieldset:first-of-type > div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Nome e Empresa ocupam a linha inteira */
+        fieldset:first-of-type > div:first-of-type,
+        fieldset:first-of-type > div:last-of-type {
+            grid-column: 1 / -1;
+        }
+
+        fieldset:first-of-type label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-label);
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            color: var(--text-main);
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-input);
+            border-radius: 8px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="email"]:focus {
+            outline: none;
+            background-color: var(--bg-card);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--focus-ring);
+        }
+
+        /* Segundo fieldset: Perguntas SRQ-20 */
+        fieldset:last-of-type {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        fieldset:last-of-type > div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 14px;
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        fieldset:last-of-type > div:hover {
+            border-color: #cbd5e1;
+            background-color: #f1f5f9;
+        }
+
+        fieldset:last-of-type > div p {
+            margin: 0;
+            flex: 1;
+            font-size: 0.94rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        fieldset:last-of-type > div label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-label);
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-input);
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            white-space: nowrap;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+
+        fieldset:last-of-type > div label:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        fieldset:last-of-type > div label:has(input:checked) {
+            background-color: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        input[type="radio"] {
+            margin: 0;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 13px 20px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: background-color 0.15s ease, transform 0.08s ease;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+        }
+
+        button[type="submit"]:focus {
+            outline: 2px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 640px) {
+            fieldset {
+                padding: 18px 16px;
+            }
+
+            fieldset:first-of-type {
+                grid-template-columns: 1fr;
+            }
+
+            fieldset:last-of-type > div {
+                flex-wrap: wrap;
+            }
+
+            fieldset:last-of-type > div p {
+                flex-basis: 100%;
+                margin-bottom: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <h1>Questionário</h1>
+
+        <form id="formQuestions">
+            <fieldset>
+                <legend>Dados Pessoais e Profissionais</legend>
+
+                <div>
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" name="name" maxlength="255" required>
+                </div>
+
+                <div>
+                    <label for="age">Idade:</label>
+                    <input type="number" id="age" name="age" min="0" max="150" required>
+                </div>
+
+                <div>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" maxlength="255" required>
+                </div>
+
+                <div>
+                    <label for="phone">Telefone:</label>
+                    <input type="text" id="phone" name="phone" maxlength="30" required>
+                </div>
+
+                <div>
+                    <label for="cpf">CPF:</label>
+                    <input type="text" id="cpf" name="cpf" maxlength="20" required>
+                </div>
+
+                <div>
+                    <label for="job_title">Cargo:</label>
+                    <input type="text" id="job_title" name="job_title" maxlength="255" required>
+                </div>
+
+                <div>
+                    <label for="weight">Peso (kg):</label>
+                    <input type="number" id="weight" name="weight" step="0.01" min="0" required>
+                </div>
+
+                <div>
+                    <label for="height">Altura (m ou cm):</label>
+                    <input type="number" id="height" name="height" step="0.01" min="0" required>
+                </div>
+
+                <div>
+                    <label for="company_name">Nome da Empresa:</label>
+                    <input type="text" id="company_name" name="company_name" maxlength="255" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Questionário de Saúde (SRQ-20)</legend>
+
+                <div>
+                    <p>1. Tem dores de cabeça frequentes?</p>
+                    <label><input type="radio" name="q1_headaches" value="1" required> Sim</label>
+                    <label><input type="radio" name="q1_headaches" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>2. Tem falta de apetite?</p>
+                    <label><input type="radio" name="q2_poor_appetite" value="1" required> Sim</label>
+                    <label><input type="radio" name="q2_poor_appetite" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>3. Dorme mal?</p>
+                    <label><input type="radio" name="q3_sleeps_badly" value="1" required> Sim</label>
+                    <label><input type="radio" name="q3_sleeps_badly" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>4. Assusta-se com facilidade?</p>
+                    <label><input type="radio" name="q4_easily_frightened" value="1" required> Sim</label>
+                    <label><input type="radio" name="q4_easily_frightened" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>5. Tem tremores de mão?</p>
+                    <label><input type="radio" name="q5_hands_tremble" value="1" required> Sim</label>
+                    <label><input type="radio" name="q5_hands_tremble" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>6. Sente-se nervoso(a), tenso(a) ou preocupado(a)?</p>
+                    <label><input type="radio" name="q6_nervous_tense_worried" value="1" required> Sim</label>
+                    <label><input type="radio" name="q6_nervous_tense_worried" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>7. Tem má digestão?</p>
+                    <label><input type="radio" name="q7_poor_digestion" value="1" required> Sim</label>
+                    <label><input type="radio" name="q7_poor_digestion" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>8. Tem dificuldade de pensar com clareza?</p>
+                    <label><input type="radio" name="q8_trouble_thinking_clearly" value="1" required> Sim</label>
+                    <label><input type="radio" name="q8_trouble_thinking_clearly" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>9. Tem se sentido triste ultimamente?</p>
+                    <label><input type="radio" name="q9_feels_sad" value="1" required> Sim</label>
+                    <label><input type="radio" name="q9_feels_sad" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>10. Tem chorado mais do que de costume?</p>
+                    <label><input type="radio" name="q10_cries_more" value="1" required> Sim</label>
+                    <label><input type="radio" name="q10_cries_more" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>11. Encontra dificuldades para realizar com satisfação suas atividades diárias?</p>
+                    <label><input type="radio" name="q11_difficulty_enjoying_activities" value="1" required> Sim</label>
+                    <label><input type="radio" name="q11_difficulty_enjoying_activities" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>12. Tem dificuldades para tomar decisões?</p>
+                    <label><input type="radio" name="q12_difficulty_making_decisions" value="1" required> Sim</label>
+                    <label><input type="radio" name="q12_difficulty_making_decisions" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>13. Tem dificuldades no serviço (seu trabalho é penoso, causa sofrimento)?</p>
+                    <label><input type="radio" name="q13_difficulty_at_work" value="1" required> Sim</label>
+                    <label><input type="radio" name="q13_difficulty_at_work" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>14. É incapaz de desempenhar um papel útil em sua vida?</p>
+                    <label><input type="radio" name="q14_unable_useful_role" value="1" required> Sim</label>
+                    <label><input type="radio" name="q14_unable_useful_role" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>15. Tem perdido o interesse pelas coisas?</p>
+                    <label><input type="radio" name="q15_lost_interest" value="1" required> Sim</label>
+                    <label><input type="radio" name="q15_lost_interest" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>16. Você se sente uma pessoa inútil, sem préstimo?</p>
+                    <label><input type="radio" name="q16_feels_worthless" value="1" required> Sim</label>
+                    <label><input type="radio" name="q16_feels_worthless" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>17. Tem tido ideia de acabar com a vida?</p>
+                    <label><input type="radio" name="q17_suicidal_thoughts" value="1" required> Sim</label>
+                    <label><input type="radio" name="q17_suicidal_thoughts" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>18. Sente-se cansado(a) o tempo todo?</p>
+                    <label><input type="radio" name="q18_constantly_tired" value="1" required> Sim</label>
+                    <label><input type="radio" name="q18_constantly_tired" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>19. Você se cansa com facilidade?</p>
+                    <label><input type="radio" name="q19_tires_easily" value="1" required> Sim</label>
+                    <label><input type="radio" name="q19_tires_easily" value="0"> Não</label>
+                </div>
+
+                <div>
+                    <p>20. Tem sensações desagradáveis no estômago?</p>
+                    <label><input type="radio" name="q20_stomach_discomfort" value="1" required> Sim</label>
+                    <label><input type="radio" name="q20_stomach_discomfort" value="0"> Não</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Enviar Questionário</button>
+        </form>
+    </div>
+
+    <script src="/frontend/sript/questions.js"></script>
+</body>
+</html>

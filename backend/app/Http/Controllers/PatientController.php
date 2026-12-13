@@ -7,7 +7,6 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rule;
 use Throwable;
 
 class PatientController extends Controller
@@ -89,7 +88,6 @@ class PatientController extends Controller
             $patients = $this->patientService->filterByQuestion($question, $value);
 
             return response()->json(['patients' => $patients], 200);
-            
         } catch (Throwable $e) {
             report($e);
         }
@@ -99,10 +97,10 @@ class PatientController extends Controller
     public function getDashboardStats(): JsonResponse
     {
         try {
-            $patients = $this->patientService->getDashboardStats();
+            $stats = $this->patientService->getDashboardStats();
 
             return response()->json([
-                'patients' => $patients,
+                'stats' => $stats,
             ], 200);
         } catch (\Throwable $e) {
             report($e);
@@ -111,5 +109,28 @@ class PatientController extends Controller
                 'message' => 'Erro ao buscar estatísticas do dashboard.',
             ], 500);
         }
+    }
+
+    public function downloadPdfTotal()
+    {
+        try {
+            $patient = $this->patientService->dowloadPdfTotal();
+
+            return $patient;
+        } catch (Throwable $e) {
+            report($e);
+        }
+    }
+
+    public function downloadPdfAltered()
+    {
+        $patient = $this->patientService->downloadPdfAltered();
+        return $patient;
+    }
+
+    public function downloadPdfNormal()
+    {
+        $patient = $this->patientService->downloadPdfNormal();
+        return $patient;
     }
 }
